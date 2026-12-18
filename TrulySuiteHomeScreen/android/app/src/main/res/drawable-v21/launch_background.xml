@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home screen's own dark background while Flutter starts, never a
+     white flash (the user asked, 2026-10-28). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/home_night" />
+</layer-list>

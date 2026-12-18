@@ -1,0 +1,101 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- How apps are used, for the sorts and automatic Quick Launch Bars;
+         the user allows it in Android settings (Usage access). -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+    <!-- The Wi-Fi and Bluetooth widgets only read whether each is on (the
+         user wants no permission asked for): both are granted at install
+         with no prompt, and Bluetooth's only up to Android 11. A tap opens
+         Android's own settings. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+
+    <!-- No permissions shared with the other Truly apps (the user asked,
+         2026-10-29: "NO SHARED PERMISSIONS", as the Hub): signed with the
+         release key, an app declaring the same permission as one signed
+         otherwise could not be installed beside it. So the Home Screen
+         declares and holds none of the four: no notices bar from other
+         apps, and no All In One's Truly Suite Widgets (read under
+         SHARED_SIGN_IN; the section stays empty). Its own notices provider
+         keeps its name but answers no other app. -->
+    <permission android:name="com.trulysuite.permission.TRULY_NOTICES" tools:node="remove" />
+    <uses-permission android:name="com.trulysuite.permission.TRULY_NOTICES" tools:node="remove" />
+    <permission android:name="org.unifiedhub.permission.SHARED_SIGN_IN" tools:node="remove" />
+    <uses-permission android:name="org.unifiedhub.permission.SHARED_SIGN_IN" tools:node="remove" />
+    <permission android:name="com.trulysuite.permission.CALL_EVENTS" tools:node="remove" />
+    <uses-permission android:name="com.trulysuite.permission.CALL_EVENTS" tools:node="remove" />
+    <permission android:name="com.trulysuite.permission.SEND_AUTO_REPLY" tools:node="remove" />
+    <uses-permission android:name="com.trulysuite.permission.SEND_AUTO_REPLY" tools:node="remove" />
+    <application
+        android:label="Truly Suite Home Screen"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <!-- The phone's home screen. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.HOME"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+        <!-- The shared providers answer no other app (2026-10-29): the
+             permissions that guarded them are removed above, so exported
+             any app could declare one itself and read them. This app still
+             uses them itself. -->
+        <provider android:name="org.unifiedhub.truly_notices.TrulyNoticesProvider" android:exported="false" tools:replace="android:exported" />
+    </application>
+    <queries>
+        <!-- Every app with an icon, for the app list. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent>
+        <!-- The default phone, SMS, camera and browser apps, for the default
+             Quick Launch Bars. -->
+        <intent>
+            <action android:name="android.intent.action.DIAL"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="smsto"/>
+        </intent>
+        <intent>
+            <action android:name="android.media.action.STILL_IMAGE_CAMERA"/>
+        </intent>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+        <package android:name="com.android.chrome" />
+        <!-- Truly Suite All In One, and its widgets provider. -->
+        <package android:name="org.unifiedhub.android" />
+        <provider android:authorities="org.unifiedhub.android.widgets" />
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

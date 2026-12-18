@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Clear behind the round Truly emblem, so it is a circle whatever
+         shape the launcher cuts (2026-10-21). -->
+    <color name="ic_launcher_background">#00000000</color>
+    <!-- The home screen's own background (Dart's _night): the window shows
+         it while Flutter starts, never a white flash (the user asked,
+         2026-10-28). -->
+    <color name="home_night">#FF12061C</color>
+</resources>
