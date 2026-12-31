@@ -53,6 +53,9 @@ dependencies:
   # The design tokens (TrulyColours, TrulySpace...; 2026-11-05).
   truly_ui:
     path: ../packages/truly_ui
+  # Whether a newer version is on trulysuite.com.
+  truly_app_update:
+    path: ../packages/truly_app_update
   # On Windows, every app the Start menu's All apps lists, with its icon
   # (the user asked, 2026-11-14: "mimic the start menu").
   truly_windows_apps:
